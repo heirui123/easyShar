@@ -47,7 +47,7 @@
             },
             {
                 "pagePath": "pages/resource/resource",
-                "text": "资源",
+                "text": "互助",
                 "iconPath": "/tabBarIcon/resource.png",
                 "selectedIconPath": "/tabBarIcon/resource_ed.png"
             },
@@ -62,7 +62,7 @@
     "window": {
         "backgroundTextStyle": "light",
         "navigationBarBackgroundColor": "#fff",
-        "navigationBarTitleText": "明日校园",
+        "navigationBarTitleText": "邻居互助",
         "navigationBarTextStyle": "black"
     },
     "style": "v2",

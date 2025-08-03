@@ -7,7 +7,7 @@
         <view class="redPoint">*</view>
         <!-- 红点结束 -->
         <!-- 输入标题开始 -->
-        <input type="text" bindinput="sigleInput" maxlength="100" placeholder="请输入资源标题"></input>
+        <input type="text" bindinput="sigleInput" maxlength="100" placeholder="请输入互助标题"></input>
         <!-- 输入标题结束 -->
     </view>
     <!-- 输入标题的容器结束 -->
@@ -44,7 +44,7 @@
     <!-- 单选框容器开始 -->
     <view class="select_cantainer">
         <!-- 左边文字开始 -->
-        <view class="tips">资源种类:</view>
+        <view class="tips">互助类型:</view>
         <!-- 左边文字结束 -->
         <!-- 单选框开始 -->
         <radio-group class="radio_cantainer" bindchange="getRadioIndex">
@@ -62,7 +62,7 @@
     <!-- 滚动选择器容器开始 -->
     <view class="picker_cantainer">
         <!-- 左边文字开始 -->
-        <view class="hint">所属类别</view>
+        <view class="hint">互助类别</view>
         <!-- 左边文字结束 -->
         <!-- 红点开始 -->
         <view class="redPoint">*</view>
