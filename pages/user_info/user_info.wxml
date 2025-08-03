@@ -1,0 +1,15 @@
+<view data-weui-theme="{{theme}}">
+  <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+    <image class="avatar" src="{{avatarUrl}}"></image>
+  </button>
+  <mp-form>
+    <mp-cells>
+      <mp-cell title="昵称">
+        <view>
+          <input type="nickname" bindinput="sigleInput" class="weui-input" placeholder="请输入昵称" />
+        </view>
+      </mp-cell>
+    </mp-cells>
+  </mp-form>
+  <button class="confirm-button" bindtap="onConfirm">修改昵称</button>
+</view>

@@ -1,0 +1,27 @@
+.avatar-wrapper {
+    padding: 0;
+    width: 56px !important;
+    border-radius: 8px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.avatar {
+    display: block;
+    width: 56px;
+    height: 56px;
+}
+
+.container {
+    display: flex;
+}
+
+.confirm-button {
+    margin-top: 5%;
+    width: 150rpx;
+    height: 80rpx;
+    background-color: black;
+    color:white;
+    border: none;
+    border-radius: 10rpx;
+  }
