@@ -28,7 +28,7 @@ Page({
     {
       id: 2,
       isActive: false,
-      title: "推荐"
+      title: "推荐1"
     }
     ],
 
