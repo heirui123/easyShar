@@ -6,14 +6,14 @@
     <view class="item_container">
       <navigator url="../publish_text/publish_text">
         <image mode="widthFix" src="../../image/text.png"></image>
-        <view class="item_title">发文字</view>
+        <view class="item_title">发互助文字</view>
       </navigator>
     </view>
     <!-- 第二个图标和标题的容器 -->
     <view class="item_container">
       <navigator url="../publish_image/publish_image">
         <image mode="widthFix" src="../../image/image.png"></image>
-        <view class="item_title">发图片</view>
+        <view class="item_title">发互助图片</view>
       </navigator>
     </view>
   </view>
@@ -23,14 +23,14 @@
     <view class="item_container">
       <navigator url="../publish_video/publish_video">
         <image mode="widthFix" src="../../image/video.png"></image>
-        <view class="item_title">发视频</view>
+        <view class="item_title">发互助视频</view>
       </navigator>
     </view>
     <!-- 第四个图标和标题的容器 ../publish_ask/publish_ask -->
     <view class="item_container">
       <navigator url="../publish_resource/publish_resource">
         <image mode="widthFix" src="../../image/resource.png"></image>
-        <view class="item_title">发布互助</view>
+        <view class="item_title">发互助资源</view>
       </navigator> 
     </view>
   </view>

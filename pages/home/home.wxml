@@ -74,11 +74,11 @@
               <image mode="heightFix" src="../../image/hit_share.png"></image>
               <view class="word">分享</view>
             </view>
-            <view class="item_container">
+            <view class="item_container" wx:if="{{isShowSocial}}">
               <image mode="heightFix" src="../../image/hit_comment.png"></image>
               <view class="word">评论</view>
             </view>
-            <view class="item_container">
+            <view class="item_container" wx:if="{{isShowSocial}}">
               <image mode="heightFix" src="../../image/hit_like.png"></image>
               <view class="word">{{item.likeNum}}</view>
             </view>
@@ -144,11 +144,11 @@
               <image mode="heightFix" src="../../image/hit_share.png"></image>
               <view class="word">分享</view>
             </view>
-            <view class="item_container">
+            <view class="item_container" wx:if="{{isShowSocial}}">
               <image mode="heightFix" src="../../image/hit_comment.png"></image>
               <view class="word">评论</view>
             </view>
-            <view class="item_container">
+            <view class="item_container" wx:if="{{isShowSocial}}">
               <image mode="heightFix" src="../../image/hit_like.png"></image>
               <view class="word">{{item.likeNum}}</view>
             </view>
@@ -213,11 +213,11 @@
               <image mode="heightFix" src="../../image/hit_share.png"></image>
               <view class="word">分享</view>
             </view>
-            <view class="item_container">
+            <view class="item_container" wx:if="{{isShowSocial}}">
               <image mode="heightFix" src="../../image/hit_comment.png"></image>
               <view class="word">评论</view>
             </view>
-            <view class="item_container">
+            <view class="item_container" wx:if="{{isShowSocial}}">
               <image mode="heightFix" src="../../image/hit_like.png"></image>
               <view class="word">{{item.likeNum}}</view>
             </view>

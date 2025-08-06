@@ -55,6 +55,8 @@ Page({
     openid: '',
     // 是否是真实页面的标记
     isReal: false,
+    // 是否显示社交功能的标记
+    isShowSocial: false,
     isContinueGetNewArticle: true,
 
     // 评论是否自动通过审核
@@ -695,18 +697,23 @@ Page({
         .then(res => {
           app.globalData.isReal = res.data[0].isReal;
           app.globalData.isCommentPass = res.data[0].isCommentPass;
+          app.globalData.isShowSocial = res.data[0].isShowSocial || false;
           this.setData({
             isReal: res.data[0].isReal,
-            isCommentPass: res.data[0].isCommentPass
+            isCommentPass: res.data[0].isCommentPass,
+            isShowSocial: res.data[0].isShowSocial || false
           })
           console.log("版本信息-->", res);
+          console.log("是否显示社交功能-->", this.data.isShowSocial);
         })
     } else {
       this.setData({
         isReal: app.globalData.isReal,
-        isCommentPass: app.globalData.isCommentPass
+        isCommentPass: app.globalData.isCommentPass,
+        isShowSocial: app.globalData.isShowSocial || false
       })
       console.log("是否为真实页面-->", this.data.isReal);
+      console.log("是否显示社交功能-->", this.data.isShowSocial);
     }
 
 

@@ -7,6 +7,8 @@ Page({
   data: {
     // 是否是真实页面的标记
     isReal: false,
+    // 是否显示社交功能的标记
+    isShowSocial: false,
 
     tabList: [{
       id: 0,
@@ -158,10 +160,20 @@ Page({
       return;//结束函数
     }
 
-
     // 获取帖子在数据库中的_id，便于搜索
     const id = res.currentTarget.dataset.id;
     console.log("点击的文章在数据库中的_id-->", id);
+    
+    // 检查社交功能是否开放
+    if (!this.data.isShowSocial) {
+      wx.showToast({
+        title: '社交功能暂未开放',
+        icon: 'none',
+        duration: 1500
+      })
+      // 仍然允许查看文章详情，但会在文章详情页中限制社交功能
+    }
+    
     // 跳转到帖子详情页面
     wx.navigateTo({
       url: '/pages/articleDetail/articleDetail?_id=' + id, //将文章的_id作为页面参数传过去
@@ -242,16 +254,21 @@ Page({
         .get()
         .then(res => {
           app.globalData.isReal = res.data[0].isReal;
+          app.globalData.isShowSocial = res.data[0].isShowSocial || false;
           this.setData({
-            isReal: res.data[0].isReal
+            isReal: res.data[0].isReal,
+            isShowSocial: res.data[0].isShowSocial || false
           })
           console.log("版本信息-->", res);
+          console.log("是否显示社交功能-->", this.data.isShowSocial);
         })
     } else {
       this.setData({
-        isReal: app.globalData.isReal
+        isReal: app.globalData.isReal,
+        isShowSocial: app.globalData.isShowSocial || false
       })
       console.log("是否为真实页面-->", this.data.isReal);
+      console.log("是否显示社交功能-->", this.data.isShowSocial);
     }
 
 
@@ -313,6 +330,31 @@ Page({
     return {
       title: '帖子广场'
     };
+  },
+
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow() {
+    // 直接从全局数据中获取最新的社交功能状态
+    this.setData({
+      isReal: app.globalData.isReal,
+      isShowSocial: app.globalData.isShowSocial || false
+    })
+    console.log("是否为真实页面-->", this.data.isReal);
+    console.log("是否显示社交功能-->", this.data.isShowSocial);
+    
+    // 如果社交功能未开启，自动跳转回首页
+    if (!this.data.isShowSocial) {
+      wx.showToast({
+        title: '社交功能暂未开放',
+        icon: 'none',
+        duration: 1500
+      })
+      wx.switchTab({
+        url: '/pages/home/home'
+      })
+    }
   },
 
 

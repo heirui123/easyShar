@@ -3,9 +3,11 @@ Page({
   data: {
     // 是否是真实页面的标记
     isReal: false,
+    // 是否显示社交功能的标记
+    isShowSocial: false,
 
     // 用户昵称
-    userName: '点击头像登录',
+    userName: '点头像登录',
     // 用户性别
     gender: 0,
     // 默认头像地址
@@ -252,7 +254,7 @@ Page({
     var openid = wx.getStorageSync('openid');
     console.log("缓存中的openid-->", openid);
     // 判断是否已有缓存openid
-    if (!openid) { //如果没有openid
+    if (!false) { //如果没有openid
       // 调用云函数获取openid
       const res = await wx.cloud.callFunction({
         name: 'getUserOpenid'
@@ -328,14 +330,19 @@ Page({
         .get()
         .then(res => {
           app.globalData.isReal = res.data[0].isReal;
+          app.globalData.isShowSocial = res.data[0].isShowSocial || false;
           this.setData({
-            isReal: res.data[0].isReal
+            isReal: res.data[0].isReal,
+            isShowSocial: res.data[0].isShowSocial || false
           })
+          console.log("是否显示社交功能-->", this.data.isShowSocial);
         })
     } else {
       this.setData({
-        isReal: app.globalData.isReal
+        isReal: app.globalData.isReal,
+        isShowSocial: app.globalData.isShowSocial || false
       })
+      console.log("是否显示社交功能-->", this.data.isShowSocial);
     }
   },
 
@@ -360,6 +367,24 @@ Page({
         gender: 0
       })
     }
+    
+    // 确保社交功能标记正确设置
+    if (!app.globalData.isShowSocial && app.globalData.isShowSocial !== false) {
+      // 加载版本信息
+      wx.cloud.database().collection('deal')
+        .get()
+        .then(res => {
+          app.globalData.isShowSocial = res.data[0].isShowSocial || false;
+          this.setData({
+            isShowSocial: res.data[0].isShowSocial || false
+          })
+          console.log("onShow中是否显示社交功能-->", this.data.isShowSocial);
+        })
+    } else {
+      this.setData({
+        isShowSocial: app.globalData.isShowSocial || false
+      })
+    }
   },
 
 
@@ -379,8 +404,17 @@ Page({
       })
       return;//结束函数
     }
-
+    
     const index = res.currentTarget.dataset.index;
+    // 检查是否为社交功能（收藏、点赞）
+    if ((index === 0 || index === 2) && !this.data.isShowSocial) {
+      wx.showToast({
+        title: '该功能暂未开放',
+        icon: 'none',
+        duration: 1500
+      })
+      return;
+    }
 
     // // 暂未开放消息功能
     // if (index === 2) {

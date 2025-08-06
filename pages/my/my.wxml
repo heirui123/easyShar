@@ -9,7 +9,7 @@
             </view>
             <!--  -->
             <view class="item_cantainer" wx:if="{{isReal}}">
-                <view class="item" wx:for="{{list}}" wx:key="name" bindtap="gotoPage" data-index="{{index}}">
+                <view class="item" wx:for="{{list}}" wx:key="name" bindtap="gotoPage" data-index="{{index}}" wx:if="{{!(index === 0 || index === 2) || isShowSocial}}">
                     <view class="img_can">
                         <image class="item_img" mode="widthFix" src="{{item.src}}"></image>
                     </view>
@@ -71,5 +71,5 @@
         </view>
     </view>
     <view class="user_aggrement" bindtap="gotoAgreement">用户协议</view>
-    <view class="bottom">@ 2021 - 易享小程序</view>
+    <view class="bottom">@ 2025 - 零零字母邻居互助小程序</view>
 </view>

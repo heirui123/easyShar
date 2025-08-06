@@ -17,6 +17,8 @@ App({
     isResourcePass:false,
     // 评论是否自动通过审核
     isCommentPass:false,
+    // 是否显示社交功能
+    isShowSocial:false,
   },
   /**
    * 当小程序初始化完成时，会触发 onLaunch（全局只触发一次）
@@ -36,6 +38,8 @@ App({
         this.globalData.isArticlePass = res.data[0].isArticlePass;
         this.globalData.isResourcePass = res.data[0].isResourcePass;
         this.globalData.isCommentPass = res.data[0].isCommentPass;
+        // 加载是否显示社交功能的标记，如果不存在则默认为false
+        this.globalData.isShowSocial = res.data[0].isShowSocial || false;
         if (res.data[0].isDeleCaChe) {//删除缓存
           console.log("清空缓存");
           wx.setStorageSync('openid', '');
@@ -59,7 +63,17 @@ App({
    * 当小程序启动，或从后台进入前台显示，会触发 onShow
    */
   onShow: function (options) {
-
+    // 从数据库重新加载社交功能状态，确保退出管理员页面后保持设置
+    wx.cloud.database().collection('deal')
+      .get()
+      .then(res => {
+        // 更新全局数据中的社交功能状态
+        this.globalData.isShowSocial = res.data[0].isShowSocial || false;
+        console.log("onShow更新社交功能状态-->", this.globalData.isShowSocial);
+      })
+      .catch(err => {
+        console.log("onShow加载社交功能状态失败-->", err);
+      });
   },
 
   /**

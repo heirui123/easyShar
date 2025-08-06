@@ -34,18 +34,6 @@
                 "selectedIconPath": "/tabBarIcon/home_ed.png"
             },
             {
-                "pagePath": "pages/social/social",
-                "text": "广场",
-                "iconPath": "/tabBarIcon/social.png",
-                "selectedIconPath": "/tabBarIcon/social_ed.png"
-            },
-            {
-                "pagePath": "pages/publish/publish",
-                "text": "发布",
-                "iconPath": "/tabBarIcon/publish_ed.png",
-                "selectedIconPath": "/tabBarIcon/publish_ed.png"
-            },
-            {
                 "pagePath": "pages/resource/resource",
                 "text": "互助",
                 "iconPath": "/tabBarIcon/resource.png",

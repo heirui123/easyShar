@@ -9,6 +9,8 @@ Page({
 
     // 是否是真实页面的标记
     isReal: false,
+    // 是否显示社交功能的标记
+    isShowSocial: false,
 
     // 轮播图数据
     swiperList: [],
@@ -273,16 +275,27 @@ Page({
           app.globalData.isReal = res.data[0].isReal;
           app.globalData.isArticlePass = res.data[0].isArticlePass;
           app.globalData.isResourcePass = res.data[0].isResourcePass;
+          app.globalData.isShowSocial = res.data[0].isShowSocial || false;
           this.setData({
-            isReal: res.data[0].isReal
+            isReal: res.data[0].isReal,
+            isShowSocial: res.data[0].isShowSocial || false
           })
           console.log("版本信息-->", res);
         })
     } else {
       this.setData({
-        isReal: app.globalData.isReal
+        isReal: app.globalData.isReal,
+        isShowSocial: app.globalData.isShowSocial || false
       })
       console.log("是否为真实页面-->", this.data.isReal);
+      console.log("是否显示社交功能-->", this.data.isShowSocial);
+    }
+    
+    // 检查社交功能是否开启，如果开启，更新tabBar
+    if (this.data.isShowSocial) {
+      console.log("社交功能已开启，tabBar中应显示社交选项");
+    } else {
+      console.log("社交功能未开启，tabBar中不应显示社交选项");
     }
 
 

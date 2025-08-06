@@ -16,6 +16,7 @@ Page({
     isArticlePass: false,
     isCommentPass: false,
     isResourcePass: false,
+    isShowSocial: false,
     versionId:'',
   },
 
@@ -244,6 +245,33 @@ Page({
     })
   },
 
+  // 更新是否显示社交功能
+  updateIsShowSocial() {
+    return new Promise((resolve, reject) => {
+      wx.cloud.database().collection('deal')
+        .doc(this.data.versionId)
+        .update({
+          data: {
+            isShowSocial: this.data.isShowSocial
+          }
+        })
+        .then(res => {
+          console.log("是否显示社交功能修改成功-->", res);
+          wx.showToast({
+            title: '修改成功',
+          })
+          resolve(res);
+        })
+        .catch(err => {
+          console.log("是否显示社交功能修改失败-->", err);
+          wx.showToast({
+            title: '修改失败',
+            icon: 'none'
+          })
+        })
+    })
+  },
+
   // 改变是否展示真实页面
   async changeIsReal(e) {
     console.log("是否展示真实页面-->", e.detail.value);
@@ -296,6 +324,15 @@ Page({
       isResourcePass: e.detail.value
     })
     const ans = await this.updateIsResourcePass();
+  },
+
+  // 改变是否显示社交功能
+  async changeIsShowSocial(e) {
+    console.log("是否显示社交功能-->", e.detail.value);
+    this.setData({
+      isShowSocial: e.detail.value
+    })
+    const ans = await this.updateIsShowSocial();
   },
 
   out() {
@@ -392,6 +429,8 @@ Page({
       .get()
       .then(res => {
         app.globalData.isReal = res.data[0].isReal;
+        // 初始化isShowSocial，如果不存在则默认为false
+        app.globalData.isShowSocial = res.data[0].isShowSocial || false;
         this.setData({
           versionId:res.data[0]._id,
           isReal: res.data[0].isReal,
@@ -399,7 +438,8 @@ Page({
           isDeleAdminCaChe: res.data[0].isDeleAdminCaChe,
           isArticlePass: res.data[0].isArticlePass,
           isCommentPass: res.data[0].isCommentPass,
-          isResourcePass: res.data[0].isResourcePass
+          isResourcePass: res.data[0].isResourcePass,
+          isShowSocial: res.data[0].isShowSocial || false
         })
         console.log("版本信息-->", res);
       })

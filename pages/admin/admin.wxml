@@ -63,6 +63,10 @@
             <switch checked="{{isResourcePass}}" class="content" bindchange="changeIsResourcePass"></switch>
         </view>
         <view class="detail_item">
+            <view class="title">是否显示社交功能:</view>
+            <switch checked="{{isShowSocial}}" class="content" bindchange="changeIsShowSocial"></switch>
+        </view>
+        <view class="detail_item">
             <view class="title">退出管理员登录:</view>
             <switch checked="{{false}}" class="content" bindchange="out"></switch>
         </view>

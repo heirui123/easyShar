@@ -90,7 +90,7 @@
         <!-- 评论时间结束 -->
     </view> 
     <!-- 点赞开始 -->
-    <view class="like_item">
+    <view class="like_item" wx:if="{{isShowSocial}}">
         <!-- 点赞图片 -->
         <view class="img_can" bindtap="hitCommentLike" data-id="{{item._id}}" data-index="{{index}}">
             <image mode="widthFix" src="{{item.isLike ? icon[2].selectedPath : icon[2].selectPath}}"></image>
@@ -110,7 +110,7 @@
 <!-- 发表栏开始 -->
 <view class="tip" wx:if="{{isReal}}">
     <!-- 发布的按钮容器开始 -->
-    <view class="publish_comment_can" bindtap="writeComment">
+    <view class="publish_comment_can" bindtap="writeComment" wx:if="{{isShowSocial}}">
         <!-- 发布的图标 -->
         <view class="img_can">
             <image mode="widthFix" src="{{icon[0].selectPath}}"></image>
@@ -121,13 +121,13 @@
     <!-- 发布的按钮容器结束 -->
     <view class="show">
         <!-- 收藏项开始 -->
-        <view class="item">
+        <view class="item" wx:if="{{isShowSocial}}">
             <image mode="widthFix" bindtap="hitCollection" src="{{isCollection ? icon[1].selectedPath : icon[1].selectPath}}"></image>
             <view class="num">{{collectionNum}}</view>
         </view>
         <!-- 收藏项结束 -->
         <!-- 点赞项开始 -->
-        <view class="item">
+        <view class="item" wx:if="{{isShowSocial}}">
             <image mode="widthFix" bindtap="hitLike" src="{{isLike ? icon[2].selectedPath : icon[2].selectPath}}"></image>
             <view class="num">{{likeNum}}</view>
         </view>
